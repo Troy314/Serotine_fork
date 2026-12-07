@@ -127,3 +127,22 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
 .avatar-link:focus-visible{outline:3px solid #b1ed4e;outline-offset:3px}
 .btn-ia:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 #b1ed4e;color:#fff}
 .btn-ia:focus-visible{outline:3px solid #b1ed4e;outline-offset:3px}
+
+/* ── Newsletter et rappel en pied de page ── */
+.nl-form{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:440px}
+.nl-form input[type=email]{flex:1 1 200px;min-width:0;min-height:48px;padding:0 14px;border:2px solid #65466e;border-radius:4px;background:#fff;color:#302135;font:400 15px Verdana,Geneva,Tahoma,sans-serif}
+.nl-form button{min-height:48px;padding:0 22px;border:2px solid #65466e;border-radius:4px;background:#65466e;color:#fff;font:700 15px Verdana,Geneva,Tahoma,sans-serif;cursor:pointer}
+.nl-form button:hover{background:#302135;border-color:#302135}
+.nl-form input:focus-visible,.nl-form button:focus-visible{outline:3px solid #b1ed4e;outline-offset:2px}
+.nl-form .nl-trap{position:absolute;left:-9999px}
+.site-footer-follow{max-width:1240px;margin:0 auto;padding:32px 20px;display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;border-bottom:1px solid #ffffff33}
+.site-footer-follow>div{flex:0 1 440px;min-width:0}
+.site-footer-follow h2{margin:0 0 12px;font-size:16px}
+.site-footer-social{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.site-footer-social a{display:flex;width:48px;height:48px;align-items:center;justify-content:center;border:1px solid #ffffff59;border-radius:4px}
+.site-footer-social a:hover{border-color:#b1ed4e;background:#ffffff26}
+.site-footer .nl-form input[type=email]{border-color:#fff}
+.site-footer .nl-form button{background:#b1ed4e;border-color:#b1ed4e;color:#374620}
+.site-footer .nl-form button:hover{background:#fff;border-color:#fff}
+.justifie p{text-align:justify;hyphens:auto}
+.justifie>p{max-width:none!important}

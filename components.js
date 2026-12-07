@@ -26,7 +26,17 @@
   }
 
   /* ── Navigation ──────────────────────────────────────────────────────── */
-  const NEWSLETTER_URL = 'https://framaforms.org/newsletter-serotine-1777624449';
+  // Adresse du formulaire Brevo (Contacts → Formulaires → Partager) :
+  // https://xxxx.sibforms.com/serve/…  Tant qu'elle est vide, Framaforms sert de secours.
+  const BREVO_FORM_URL = '';
+  const FALLBACK_URL = 'https://framaforms.org/newsletter-serotine-1777624449';
+
+  const socials = [
+    ['mailto:webzine@auroralpes.fr', 'E-mail', 'envelope'],
+    ['https://bsky.app/profile/serotine-media.bsky.social/', 'Bluesky', 'bluesky'],
+    ['https://www.linkedin.com/showcase/s%C3%A9rotine-un-souffle-de-science', 'LinkedIn', 'linkedin'],
+    ['https://www.instagram.com/serotine_media/', 'Instagram', 'square-instagram'],
+  ];
   const links = [
     { href: '/#explorer', label: 'Articles' },
     { href: '/#podcast', label: 'Podcast' },
@@ -54,7 +64,7 @@
     </a>
     <ul class="nav-list">
       ${desktopLinks}
-      <li><a class="nav-cta" href="${NEWSLETTER_URL}" target="_blank" rel="noopener">Newsletter</a></li>
+      <li><a class="nav-cta" href="${BASE_PATH}/#newsletter">Newsletter</a></li>
     </ul>
     <button class="nav-burger" id="menuToggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Menu">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -62,13 +72,31 @@
   </nav>
   <ul class="menu-mobile" id="menu-mobile">
       ${mobileLinks}
-      <li class="cta"><a href="${NEWSLETTER_URL}" target="_blank" rel="noopener">S'abonner à la newsletter</a></li>
+      <li class="cta"><a href="${BASE_PATH}/#newsletter">S'abonner à la newsletter</a></li>
   </ul>
 </header>`;
 
   /* ── Footer ──────────────────────────────────────────────────────────── */
   const footerHTML = `
 <footer class="site-footer">
+  <div class="site-footer-follow">
+    <div>
+      <h2>Suivez-nous</h2>
+      <ul class="site-footer-social">
+        ${socials.map(([href, label, icon]) => `<li><a href="${href}" target="_blank" rel="noopener" aria-label="${label}"><img src="${BASE_PATH}/media/${icon}.svg" alt="" width="24" height="24"></a></li>`).join('')}
+      </ul>
+    </div>
+    <div>
+      <h2>Newsletter</h2>
+      <form class="nl-form">
+        <label class="sr-only" for="nl-email-footer">Votre adresse e-mail</label>
+        <input id="nl-email-footer" type="email" name="EMAIL" required autocomplete="email" placeholder="votre@email.fr">
+        <button type="submit">Envoyer</button>
+        <input class="nl-trap" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="fr">
+      </form>
+    </div>
+  </div>
   <div class="site-footer-in">
     <div class="site-footer-brand">
       <a href="https://www.auroralpes.fr/" target="_blank" rel="noopener"><img src="${BASE_PATH}/media/auroralpes_logo_fil.png" alt="AurorAlpes" height="40"></a>
@@ -91,6 +119,20 @@
 
   const footerPlaceholder = document.getElementById('footer-placeholder');
   if (footerPlaceholder) footerPlaceholder.outerHTML = footerHTML;
+
+  /* ── Inscription newsletter (Brevo) ──────────────────────────────────── */
+  document.querySelectorAll('.nl-form').forEach(form => {
+    if (BREVO_FORM_URL) {
+      form.action = BREVO_FORM_URL;
+      form.method = 'post';
+      form.target = '_blank';
+    } else {
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        window.open(FALLBACK_URL, '_blank', 'noopener');
+      });
+    }
+  });
 
   /* ── Menu mobile + barre de progression ──────────────────────────────── */
   function initNav() {
