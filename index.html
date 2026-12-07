@@ -495,12 +495,33 @@
           <h2 id="soutenir-titre" style="margin:0 0 16px;font-family:Verdana,Geneva,Tahoma,sans-serif;font-weight:700;font-size:clamp(24px,3.4vw,38px);line-height:1.15;letter-spacing:-.01em">Même 1 euro compte.</h2>
           <p style="margin:0 0 24px;font-size:15px;line-height:1.7;max-width:500px;color:#fff">Sérotine est un média indépendant, en accès libre et réalisé de manière bénévole. Les dons à AurorAlpes financent l'hébergement de la plateforme.</p>
           
+          <div id="jauge" class="jauge" hidden>
+            <p><strong id="jaugeMontant"></strong> collectés sur <span id="jaugeObjectif"></span> en <span id="jaugeAnnee"></span></p>
+            <div class="jauge-piste">
+              <div class="jauge-barre" role="progressbar" aria-label="Progression des dons" aria-valuemin="0"><div></div></div>
+              <span class="jauge-curseur" aria-hidden="true"><span class="jauge-logo"><img src="media/serotine_logo.svg" alt=""></span></span>
+            </div>
+          </div>
           <ul aria-label="Montants suggérés" style="list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px">
             <li><a class="h13 f5" href="https://www.helloasso.com/associations/auroralpes/formulaires/3" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;padding:0 16px;border:2px solid #b1ed4e;border-radius:4px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:background .2s,color .2s">1 €</a></li><li><a class="h13 f5" href="https://www.helloasso.com/associations/auroralpes/formulaires/3" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;padding:0 16px;border:2px solid #b1ed4e;border-radius:4px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:background .2s,color .2s">5 €</a></li><li><a class="h13 f5" href="https://www.helloasso.com/associations/auroralpes/formulaires/3" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;padding:0 16px;border:2px solid #b1ed4e;border-radius:4px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:background .2s,color .2s">10 €</a></li><li><a class="h13 f5" href="https://www.helloasso.com/associations/auroralpes/formulaires/3" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;padding:0 16px;border:2px solid #b1ed4e;border-radius:4px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:background .2s,color .2s">Autre</a></li>
           </ul>
           <a class="h14 f5" href="https://www.helloasso.com/associations/auroralpes/formulaires/3" target="_blank" rel="noopener" style="display:inline-flex;gap:10px;align-items:center;background:#b1ed4e;color:#374620;padding:15px 24px;border-radius:4px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s">Faire un don <span aria-hidden="true">→</span></a>
         </div>
         
+        <figure class="camembert">
+          <figcaption>Où vont vos dons</figcaption>
+          <svg viewBox="-75 0 615 320" role="img" aria-label="Répartition des dons : hébergement (96 €) 50 %, frais de fonctionnement 25 %, développement 25 %">
+            <g class="part"><path d="M252 160V265A105 105 0 0 1 252 55Z" fill="#b1ed4e"/><text x="199" y="172" text-anchor="middle" fill="#302135" font-weight="700">50 %</text>
+              <polyline points="200 125 165 40 135 40" fill="none" stroke="#a99aad" stroke-width="1.5"/><circle cx="200" cy="125" r="5" fill="#fff"/>
+              <path d="M-60 33l7 7-7 7-7-7z" fill="#b1ed4e"/><text x="130" y="45" text-anchor="end" fill="#fff">Hébergement (96 €)</text><path d="M-50 53H130" stroke="#b1ed4e" stroke-width="2"/></g>
+            <g class="part"><path d="M266 154V49A105 105 0 0 1 371 154Z" fill="#db9ced"/><text x="308" y="124" text-anchor="middle" fill="#302135" font-weight="700">25 %</text>
+              <polyline points="322 90 355 40 380 40" fill="none" stroke="#a99aad" stroke-width="1.5"/><circle cx="322" cy="90" r="5" fill="#fff"/>
+              <path d="M387 33l7 7-7 7-7-7z" fill="#db9ced"/><text x="397" y="45" text-anchor="start" fill="#fff">Fonctionnement</text><path d="M397 53H535" stroke="#db9ced" stroke-width="2"/></g>
+            <g class="part"><path d="M266 166H371A105 105 0 0 1 266 271Z" fill="#edaf55"/><text x="308" y="208" text-anchor="middle" fill="#302135" font-weight="700">25 %</text>
+              <polyline points="322 235 355 285 380 285" fill="none" stroke="#a99aad" stroke-width="1.5"/><circle cx="322" cy="235" r="5" fill="#fff"/>
+              <path d="M387 278l7 7-7 7-7-7z" fill="#edaf55"/><text x="397" y="290" text-anchor="start" fill="#fff">Développement</text><path d="M397 298H535" stroke="#edaf55" stroke-width="2"/></g>
+          </svg>
+        </figure>
       </div>
     </section>
   </main>
@@ -590,6 +611,26 @@
       window.addEventListener('resize', reveal);
       setTimeout(() => els.forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; }), 2500);
     })();
+  </script>
+  <script>
+    // ── Jauge des dons (data/don.json, mis à jour chaque jour) ───────────────
+    fetch('data/don.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+      const annee = new Date().getFullYear();
+      const montant = d.annee === annee ? d.montant : 0;   // nouvelle année : on repart de zéro
+      const box = document.getElementById('jauge');
+      const barre = box.querySelector('.jauge-barre');
+      document.getElementById('jaugeMontant').textContent = montant + ' €';
+      document.getElementById('jaugeObjectif').textContent = d.objectif + ' €';
+      document.getElementById('jaugeAnnee').textContent = annee;
+      barre.setAttribute('aria-valuemax', d.objectif);
+      barre.setAttribute('aria-valuenow', Math.min(montant, d.objectif));
+      const pct = Math.min(100, montant / d.objectif * 100) + '%';
+      box.hidden = false;
+      box.offsetWidth;   // force le rendu à 0 % pour animer le remplissage
+      barre.firstElementChild.style.width = pct;
+      box.querySelector('.jauge-curseur').style.left = pct;
+      box.hidden = false;
+    }).catch(() => {});
   </script>
   <script src="components.js"></script>
   <script src="grain.js"></script>

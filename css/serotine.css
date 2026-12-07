@@ -146,3 +146,18 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
 .site-footer .nl-form button:hover{background:#fff;border-color:#fff}
 .justifie p{text-align:justify;hyphens:auto}
 .justifie>p{max-width:none!important}
+
+/* ── Jauge des dons ── */
+.jauge{max-width:500px;margin:0 0 20px}
+.jauge p{margin:0 0 8px;font-size:15px}
+.jauge-barre{height:16px;border:2px solid #b1ed4e;border-radius:8px;overflow:hidden}
+.jauge-barre div{height:100%;width:0;background:#b1ed4e;transition:width 1s}
+.jauge-piste{position:relative;padding:8px 0}
+.jauge-curseur{position:absolute;left:0;top:50%;transform:translate(-50%,-50%);transition:left 1.2s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.jauge-logo{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#65466e;border:3px solid #b1ed4e}
+.jauge-logo img{display:block;height:27px;width:auto}
+
+/* ── Répartition des dons ── */
+.camembert{margin:0;min-width:0}
+.camembert figcaption{text-align:center;font-weight:700;font-size:18px;margin-bottom:12px}
+.camembert svg{display:block;width:100%;max-width:560px;margin:0 auto;font:17px Verdana,Geneva,Tahoma,sans-serif}
