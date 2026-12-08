@@ -42,6 +42,7 @@ OG_IMAGE     = f"{SITE_URL}/media/serotine_logo.png"
 
 # Issue metadata: issue number → (cover image, heyzine base URL, date label)
 ISSUE_META = {
+    8: ("media/serotine8.webp", "https://serotine-webzine.aflip.in/serotine8.html",  "Novembre 2026"),
     7: ("media/serotine7.webp", "https://serotine-webzine.aflip.in/ddd744c837.html",  "Septembre 2026"),
     6: ("media/serotine6.webp", "https://serotine-webzine.aflip.in/907e4e9b03.html",  "Juillet 2026"),
     5: ("media/serotine5.webp", "https://heyzine.com/flip-book/c5bd9067c1.html",  "Mai 2026"),
@@ -57,6 +58,7 @@ TOPIC_LABELS = {
     "physique":      "Physique",
     "psychologie":   "Psychologie",
     "sociologie":    "Sociologie",
+    "ethno-paleontologie": "Ethno-paléontologie",
 }
 
 TYPE_LABELS = {
@@ -64,6 +66,7 @@ TYPE_LABELS = {
     "jeu":        "Jeu",
     "poesie":     "Poésie",
     "merveilles": "7 Merveilles",
+    "reportage photo": "Reportage photo",
 }
 
 TAG_LABELS = {**TOPIC_LABELS, **TYPE_LABELS}

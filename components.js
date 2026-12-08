@@ -138,7 +138,7 @@
         const r = await fetch(BREVO_FORM_URL + '?isAjax=1', { method: 'POST', body: new URLSearchParams(new FormData(form)) });
         const d = await r.json();
         if (!d.success) throw new Error(d.errors?.EMAIL || d.message);
-        msg.textContent = d.message || 'Merci, votre inscription est enregistrée.';
+        msg.textContent = 'Un message de confirmation vous a été envoyé par e-mail.';
         form.reset();
       } catch (err) {
         msg.textContent = (err instanceof SyntaxError || err instanceof TypeError || !err.message)
