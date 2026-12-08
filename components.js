@@ -28,7 +28,7 @@
   /* ── Navigation ──────────────────────────────────────────────────────── */
   // Adresse du formulaire Brevo (Contacts → Formulaires → Partager) :
   // https://xxxx.sibforms.com/serve/…  Tant qu'elle est vide, Framaforms sert de secours.
-  const BREVO_FORM_URL = '';
+  const BREVO_FORM_URL = 'https://0342b3a1.sibforms.com/serve/MUIFAAaf1vqqJFOgZff7fbuTkYKuSeeYGTJFqiowTkTTPfgYNzGg-RljRMzfNRJnlz7-GMJQJVRiXn1SQeILYvuRGMsGAvWVNRo1uNY-Q11OBqgBRBfgVXcOtGQr8FbXdriFhbUrKw1SyVyWH6f2QmxkXqYi9Cc2BMr-Bsk9V8mLfhnwt-OT_qWhjKt3ICf9jtcAphxi9qAzRGyj6A==';
   const FALLBACK_URL = 'https://framaforms.org/newsletter-serotine-1777624449';
 
   const socials = [
