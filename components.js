@@ -121,17 +121,32 @@
   if (footerPlaceholder) footerPlaceholder.outerHTML = footerHTML;
 
   /* ── Inscription newsletter (Brevo) ──────────────────────────────────── */
+  // Envoi sans quitter la page : Brevo répond en JSON, on affiche son message sous le champ.
   document.querySelectorAll('.nl-form').forEach(form => {
-    if (BREVO_FORM_URL) {
-      form.action = BREVO_FORM_URL;
-      form.method = 'post';
-      form.target = '_blank';
-    } else {
-      form.addEventListener('submit', e => {
-        e.preventDefault();
-        window.open(FALLBACK_URL, '_blank', 'noopener');
-      });
-    }
+    const msg = document.createElement('p');
+    msg.className = 'nl-msg';
+    msg.setAttribute('role', 'status');
+    form.append(msg);
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!BREVO_FORM_URL) { window.open(FALLBACK_URL, '_blank', 'noopener'); return; }
+      const button = form.querySelector('button');
+      button.disabled = true;
+      msg.textContent = 'Envoi…';
+      try {
+        const r = await fetch(BREVO_FORM_URL + '?isAjax=1', { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+        const d = await r.json();
+        if (!d.success) throw new Error(d.errors?.EMAIL || d.message);
+        msg.textContent = d.message || 'Merci, votre inscription est enregistrée.';
+        form.reset();
+      } catch (err) {
+        msg.textContent = (err instanceof SyntaxError || err instanceof TypeError || !err.message)
+          ? 'L’inscription n’a pas abouti. Réessayez dans un instant.'
+          : err.message;
+      }
+      button.disabled = false;
+    });
   });
 
   /* ── Menu mobile + barre de progression ──────────────────────────────── */
